@@ -29,10 +29,10 @@ conflict $product
 # The current structure is a leftover from supporting
 # cori+perlmutter, and it might be useful again in the future,
 # even if the if blocks are overkill right now.
-set desiconda_version 20260227-2.3.1
+set desiconda_version 20260910-3.1.0
 if { [info exists env(NERSC_HOST)] } {
     if { $env(NERSC_HOST) == "perlmutter" } {
-        set desiconda_version 20260227-2.3.1
+        set desiconda_version 20260910-3.1.0
     }
     if { $env(NERSC_HOST) == "datatran" } {
         set desiconda_version 20220928-2.1.0
@@ -57,6 +57,7 @@ if {[info exists env(DESI_PRODUCT_ROOT)]} {
 } else {
     set code_root /global/common/software/desi/$env(NERSC_HOST)/desiconda/$desiconda_version/code
 }
+
 set PRODUCT_DIR /global/common/software/desi/$env(NERSC_HOST)/desiconda/startup/modulefiles/$product
 #
 # This line creates an environment variable pointing to the install
@@ -154,10 +155,7 @@ setenv MKL_NUM_THREADS 1
 if { [info exists env(NERSC_HOST)] } {
     if { $env(NERSC_HOST) == "perlmutter" } {
         # Use a specific version of cudatoolkit.
-        # (TURNED OFF FOR 26.2 release testing)
-        ### module swap cudatoolkit/12.2
-        # (RE-ENABLED after Aug 19 maintenance updated default to incompatible version)
-        module swap cudatoolkit/12.9
+        module swap cudatoolkit/13.2
         # 2026-02-20 [SB]: swap back to gcc/13.2; desiconda/20240425-2.2.0
         # isn't compatible with gcc/14 which became default with the 2026-02-19
         # Perlmutter maintenance environment update
